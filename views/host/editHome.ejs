@@ -1,0 +1,66 @@
+<%- include('../partials/header') %>
+
+  </head>
+
+  <body>
+    <%- include('../partials/nav') %>
+
+      <main class="w-screen h-screen">
+
+        <h1 class="text-center text-2xl font-bold mt-5">
+          <%= editing ? "Edit" : "Register" %> Your Home
+        </h1>
+        <form action="/host/<%= editing ? "editHome" : "add-Home" %>" method="post" enctype="multipart/form-data" class="flex justify-center
+          h-screen">
+          <div class="shadow-2xl h-110 w-120 mt-10 flex justify-center items-center flex-col rounded-3xl">
+            <input 
+              type="hidden" 
+              name="id" 
+              value="<%= editing ? home._id : "" %>">
+            </input>
+            <input 
+              type="text" 
+              name="houseName" 
+              placeholder="Enter the name of house"
+              value="<%= editing ? home.houseName : "" %>" 
+              class="w-80 p-1.5 rounded-1xl mt-5 outline-0">
+            </input>
+            <input 
+              type="text" 
+              name="price" 
+              placeholder="Price Per Night" 
+              value="<%= editing ? home.price : "" %>"
+              class="w-80 p-1.5 rounded-1xl mt-5 outline-0">
+            </input>
+            <input 
+              type="text" 
+              name="location" 
+              placeholder="Enter your location"
+              value="<%= editing ? home.location : "" %>" 
+              class="w-80 p-1.5 rounded-1xl mt-5 outline-0">
+            </input>
+            <input 
+              type="text" 
+              name="rating" 
+              placeholder="Rating" 
+              value="<%= editing ? home.rating : "" %>"
+              class="w-80 p-1.5 rounded-1xl mt-5 outline-0">
+            </input>
+            <input 
+              type="file" 
+              name="photo"
+              accept="image/jpg , image/jpeg , image/png"
+              class="w-80 p-1.5 rounded-1xl mt-5 outline-0 border-2">
+            </input>
+            <input 
+              type="submit" 
+              value="<%= editing ? " Update Home" : "Add Home" %>"
+              class="w-80 bg-red-500 p-1.5 text-lg rounded-2xl mt-5 hover:bg-red-400 transition-all duration-300
+              ease-in-out">
+            </input>
+          </div>
+        </form>
+      </main>
+  </body>
+
+  </html>

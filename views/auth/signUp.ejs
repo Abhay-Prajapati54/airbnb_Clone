@@ -1,0 +1,101 @@
+<%- include('../partials/header') %>
+
+  </head>
+
+  <body>
+    <%- include('../partials/nav') %>
+
+      <main class="w-screen h-screen">
+
+        <h1 class="text-center text-2xl font-bold mt-5">
+          Register New User
+        </h1>
+        <form action="/signUp" method="post" class="flex justify-center
+          h-screen">
+          <div class="shadow-2xl h-110 w-120 mt-10 flex justify-center items-center flex-col rounded-3xl">
+
+            <input 
+              type="text" 
+              name="firstName" 
+              placeholder="First Name"
+              value="<%= oldInput.firstName ? oldInput.firstName : ''%>"
+              class="w-80 p-1.5 rounded-1xl mt-5 outline-0" 
+              required
+            />
+
+            <input 
+              type="text" 
+              name="lastName" 
+              placeholder="Last Name"
+              value="<%= oldInput.lastName? oldInput.lastName :'' %>"
+              class="w-80 p-1.5 rounded-1xl mt-5 outline-0" 
+            />
+
+            <input
+              type="email" 
+              name="email" 
+              placeholder="john@gmail.com"
+              value="<%= oldInput.email? oldInput.email :'' %>"
+              class="w-80 p-1.5 rounded-1xl mt-5 outline-0"
+              required
+            />
+
+              <input
+              type="password" 
+              name="password" 
+              placeholder="Create you password"
+              class="w-80 p-1.5 rounded-1xl mt-5 outline-0"
+              required
+            />
+
+            <input
+              type="password" 
+              name="confirmPassword"  
+              placeholder="Confirm your password"
+              class="w-80 p-1.5 rounded-1xl mt-5 outline-0"
+              required
+            />
+
+            <div>
+              <span>I want to register as:</span>
+
+                <label>
+                  <input 
+                  type="radio" 
+                  name="userType" 
+                  value="guest"
+                  checked="<% oldInput.userType === "guest"%>"
+                  />
+                  <span>Guest</span>
+                </label>
+
+                <label>
+                  <input 
+                  type="radio" 
+                  name="userType" 
+                  value="host" 
+                  checked="<% oldInput.userType === "host"%>"
+                  />
+                  <span>Host</span>
+                </label>
+            </div>
+
+            <label>
+                <input type="checkbox" name="terms" required>
+                <span>I agree to the Terms & Conditions</span>
+            </label>
+
+            <input 
+              type="submit" 
+              value="submit"
+              class="w-80 bg-red-500 p-1.5 text-lg rounded-2xl mt-5 hover:bg-red-400 transition-all duration-300
+              ease-in-out"
+            />
+          
+          </div>
+         
+        </form>
+        <%- include('../partials/errors') %>
+      </main>
+  </body>
+</html> 

@@ -1,0 +1,11 @@
+<% if (errors.length> 0) { %>
+  <div role="alert" class="w-100 bg-red-100 border relative mt-5 mx-auto top-1.5 left-3 p-3 rounded-2xl" role="alert">
+    <ul class="list-disc text-red-500">
+      <% errors.forEach(error=> { %>
+        <li>
+          <%= error %>
+        </li>
+        <% }); %>
+    </ul>
+  </div>
+  <% } %>

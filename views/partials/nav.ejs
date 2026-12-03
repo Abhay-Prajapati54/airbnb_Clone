@@ -1,0 +1,46 @@
+<header>
+  <div class="w-screen h-12 bg-red-500 p-10 flex items-center gap-4 text-black">
+    <a href="/"
+      class="<%= currentPage === 'index' ?'bg-red-300 ':'hover:bg-red-400' %> pr-4 pl-4 pt-2 pb-2 w-fit rounded-3xl">airbnb</a>
+
+    <% if(isLoggedIn) { %>
+      <% if(user && user.userType==='guest' ) {%>
+        <a href="/index"
+          class="<%= currentPage === 'Home' ?'bg-red-300 ':'hover:bg-red-400' %> pr-4 pl-4 pt-2 pb-2 w-fit rounded-3xl">HomeList</a>
+
+        <a href="/favouriteList"
+          class="<%= currentPage === 'favourite' ? 'bg-red-300' : 'hover:bg-red-400' %> pr-4 pl-4 pt-2 pb-2 w-fit rounded-3xl">Favourite</a>
+
+        <a href="/booking"
+          class="<%= currentPage === 'booking' ? 'bg-red-300' : 'hover:bg-red-400' %> pr-4 pl-4 pt-2 pb-2 w-fit rounded-3xl">Booking</a>
+
+        <% } else {%>
+          <a href="/host/hostHomeList"
+            class="<%= currentPage === 'hostHomeList' ? 'bg-red-300' : 'hover:bg-red-400' %> pr-4 pl-4 pt-2 pb-2 w-fit rounded-3xl">Host
+            Homes</a>
+
+          <a href="/host/add-home"
+            class="<%= currentPage === 'addHome' ? 'bg-red-300' : 'hover:bg-red-400' %> pr-4 pl-4 pt-2 pb-2 w-fit rounded-3xl">Add
+            Home</a>
+          <% } %>
+            <% } %>
+
+              <% if(!isLoggedIn) {%>
+                <a href="/login"
+                  class="<%= currentPage === 'login' ? 'bg-red-300' : 'hover:bg-red-400' %> pr-4 pl-4 pt-2 pb-2 w-fit rounded-3xl fixed right-0">
+                  Login
+                </a>
+                <a href="/signUp"
+                  class="<%= currentPage === 'signUp' ? 'bg-red-300' : 'hover:bg-red-400' %> pr-4 pl-4 pt-2 pb-2 w-fit rounded-3xl fixed right-0">
+                  signUp
+                </a>
+                <% } else { %>
+                  <form action="/logout" method="post">
+                    <button type="submit" class="hover:bg-red-400 pr-4 pl-4 pt-2 pb-2 w-fit rounded-3xl fixed right-0"">
+               Logout
+              </button>
+            </form>
+            <% } %>
+
+  </div>
+</header>
