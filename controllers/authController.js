@@ -7,7 +7,7 @@ exports.getLogin = (req, res, next) => {
       pageTitle: 'login',
       currentPage: 'login',
       errors: [],
-      oldInput: { email: '' },
+      oldInput: { email: '' }, 
       isLoggedIn: false,
       user: {},
     })
