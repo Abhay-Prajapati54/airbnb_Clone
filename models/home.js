@@ -5,7 +5,7 @@ const homeSchema = mongoose.Schema({
   price: { type: Number, required: true },
   location: { type: String, required: true },
   rating: { type: Number, required: true },
-  photo: String,
+  photo: String, 
 });
 
 // homeSchema.pre('findOneAndDelete', async function () {
