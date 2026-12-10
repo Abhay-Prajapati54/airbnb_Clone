@@ -5,7 +5,7 @@ const hostRouter = express.Router();
 //local module
 const rootDir = require('../utils/pathUtils')
 const { getAddHome, getHostHome, getEditHome } = require('../controllers/hostController')
-const { postAddHome, postEditHome, postDeleteHome } = require('../controllers/hostController')
+const { postAddHome, postEditHome, postDeleteHome } = require('../controllers/hostController') 
 
 hostRouter.get("/add-home", getAddHome)
 hostRouter.get("/hostHomeList", getHostHome)
